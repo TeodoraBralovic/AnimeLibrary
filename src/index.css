@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Cormorant:ital,wght@0,300..700;1,300..700&family=Playfair+Display+SC:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=Playfair+Display:wght@400..900&display=swap');
+
+body {
+
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: black !important;
+  /*background-color: #dde1eb;*/
+  /*background-color: #c2b19c;*/
+  font-family: "Playfair Display SC", serif;
+  color: #fff;
+
+}
+
+body {
+  background: linear-gradient(#6ea3c4, #4c7fa3);
+  height: 100%;
+  overflow-x: hidden;
+  position: relative;
+}
+
+
+.snow {
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    radial-gradient(2px 2px at 5% 10%, white, transparent),
+    radial-gradient(3px 3px at 15% 30%, white, transparent),
+    radial-gradient(2px 2px at 25% 50%, white, transparent),
+    radial-gradient(4px 4px at 35% 20%, white, transparent),
+    radial-gradient(3px 3px at 45% 40%, white, transparent),
+    radial-gradient(2px 2px at 55% 60%, white, transparent),
+    radial-gradient(4px 4px at 65% 10%, white, transparent),
+    radial-gradient(3px 3px at 75% 30%, white, transparent),
+    radial-gradient(2px 2px at 85% 50%, white, transparent),
+    radial-gradient(3px 3px at 95% 20%, white, transparent),
+    radial-gradient(2px 2px at 10% 70%, white, transparent),
+    radial-gradient(3px 3px at 20% 80%, white, transparent),
+    radial-gradient(4px 4px at 30% 90%, white, transparent),
+    radial-gradient(2px 2px at 40% 75%, white, transparent),
+    radial-gradient(3px 3px at 50% 60%, white, transparent),
+    radial-gradient(2px 2px at 60% 85%, white, transparent),
+    radial-gradient(3px 3px at 70% 70%, white, transparent),
+    radial-gradient(4px 4px at 80% 90%, white, transparent),
+    radial-gradient(2px 2px at 90% 60%, white, transparent),
+    radial-gradient(3px 3px at 100% 80%, white, transparent),
+    radial-gradient(2px 2px at 5% 90%, white, transparent),
+    radial-gradient(3px 3px at 15% 60%, white, transparent),
+    radial-gradient(4px 4px at 25% 80%, white, transparent),
+    radial-gradient(2px 2px at 35% 90%, white, transparent),
+    radial-gradient(3px 3px at 45% 70%, white, transparent);
+
+  animation: snowFall 12s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes snowFall {
+  0% {
+    background-position: 0 0;
+  }
+
+  100% {
+    background-position: -200px 600px;
+
+  }
+}

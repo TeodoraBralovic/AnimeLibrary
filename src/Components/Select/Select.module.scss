@@ -1,0 +1,124 @@
+/*.select {
+  display: flex;
+  flex-direction: column;
+
+  .selectLabel {
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #666;
+  }
+
+  .selectField {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 40px;
+    width: 320px;
+    padding: 4px 8px;
+    margin-bottom: 16px;
+    border: solid 1px #ccc;
+    border-radius: 12px;
+    background-color: white;
+    font-size: 16px;
+    outline: none;
+    box-sizing: border-box;
+    cursor: pointer;
+
+    .options {
+      list-style-type: none;
+      position: absolute;
+      width: 100%;
+      top: 100%;
+      left: 0;
+      margin: 12px 0 0 0;
+      border: solid 1px #ccc;
+      border-radius: 12px;
+      padding: 4px 8px;
+      box-sizing: border-box;
+      background-color: white;
+      z-index: 99;
+
+      li {
+        padding: 4px;
+        cursor: pointer;
+
+        &:hover {
+          color: #50c281;
+        }
+      }
+    }
+
+    .selectPlaceholder {
+      color: #bababa;
+    }
+
+    &.disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+  }
+}*/
+.select {
+  display: flex;
+  flex-direction: column;
+  position: relative; // važno za dropdown
+
+  .selectLabel {
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #666;
+  }
+
+  .selectField {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 40px;
+    width: 320px;
+    padding: 4px 8px;
+    margin-bottom: 16px;
+    border: solid 1px #ccc;
+    border-radius: 12px;
+    background-color: white;
+    font-size: 16px;
+    outline: none;
+    box-sizing: border-box;
+    cursor: pointer;
+
+    .options {
+      list-style-type: none;
+      position: absolute;
+      width: 100%;
+      top: 100%;
+      left: 0;
+      margin: 4px 0 0 0;
+      border: solid 1px #ccc;
+      border-radius: 12px;
+      padding: 4px 0;
+      box-sizing: border-box;
+      background-color: white;
+      z-index: 99;
+
+      li {
+        padding: 4px 8px;
+        cursor: pointer;
+
+        &:hover {
+          color: #50c281;
+        }
+      }
+    }
+
+    .selectPlaceholder {
+      color: #bababa;
+    }
+
+    &.disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+  }
+}
+

@@ -1,0 +1,45 @@
+.button {
+  border: none;
+  min-width: 100px;
+  padding: 8px 12px;
+  font-size: 16px;
+  color:  #fbabff;
+  border-radius: 8px;
+  cursor: pointer;
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+
+  &.success {
+    background-color: #50c281;
+    color: #fff;
+
+    &:disabled {
+      background-color: #89ddad;
+    }
+  }
+
+  &.warning {
+    background-color: #ebce55;
+    color: #fff;
+
+    &:disabled {
+      background-color: #f9e698;
+    }
+  }
+
+  &.danger {
+    background-color: #f4735b;
+    color: #fff;
+
+    &:disabled {
+      background-color: #ec9e8f;
+    }
+  }
+
+  &.small {
+    padding: 4px 6px;
+    border-radius: 6px;
+  }
+}

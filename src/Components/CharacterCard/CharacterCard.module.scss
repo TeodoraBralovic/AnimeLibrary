@@ -1,0 +1,65 @@
+.card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 14px;
+
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(6px);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  text-decoration: none;
+  transition: 0.3s ease;
+  cursor: pointer;
+
+  /* STALNI GLOW */
+  box-shadow: 0 0 50px rgba(255, 255, 255, 0.8);
+  animation: glow 3s infinite;
+
+  /* Hover efekti – animacija se pauzira */
+  &:hover {
+    transform: translateX(6px);
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 6px 20px #fff; 
+    animation: none; 
+  }
+
+  img {
+    width: 56px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 50px;
+    flex-shrink: 0;
+
+    &:hover {
+      transform: scale(1.15);
+    }
+  }
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.name {
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: #fff;
+  text-shadow: 0 2px 4px #000;
+  margin: 0;
+}
+
+
+
+/* Pulsirajući glow */
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 50px rgba(255, 255, 255, 0.6);
+  }
+  50% {
+    box-shadow: 0 0 120px rgba(255, 255, 255, 1);
+  }
+}

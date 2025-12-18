@@ -1,0 +1,216 @@
+
+* {
+  font-family: "Playfair Display SC", serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  color: #fff;
+  text-shadow: 0px 3px 4px #f7eaea;
+}
+
+img,
+button {
+  border: none !important;
+  outline: none !important;
+}
+
+h1,
+h2,
+p {
+  color: white;
+}
+
+   .wrapper {
+  width: 100%;
+  padding-left: 54px;
+  padding-right: 54px;
+
+  box-sizing: border-box;
+}
+
+.animePage {
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 3rem 3rem 3rem;
+  min-height: 100vh;
+  overflow-y: auto;
+  
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: transparent;
+  padding-bottom: 1rem;
+  gap: 1rem;
+}
+
+.backBtn {
+  margin-top: 3rem;
+  color: #fff !important;
+  background-color: transparent !important;
+  font-size: 1rem;
+  padding: 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-shadow: 0px 3px 4px #f7eaea;
+
+  &:hover {
+    transform: scale(1.5);
+  }
+}
+
+.paginationBtn {
+  background-color: transparent;
+  color: white !important;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  transition: 0.3s ease;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: scale(1.05);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    color: white !important;
+  }
+}
+
+
+.row.align-items-center {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2rem;
+  
+}
+
+.imageWrapper {
+  flex: 1 1 400px;
+  display: flex;
+  justify-content: center;
+
+  img {
+    width: 100%;
+    max-width: 500px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(255, 255, 255, 0.1);
+  }
+}
+
+.animeDescription {
+  flex: 2 1 400px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+  
+  
+
+  h1 {
+    font-size: 2rem;
+    font-weight: 300;
+    margin-bottom: 1rem;
+    text-align: center;
+    
+  }
+
+  p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    text-align:justify;
+    //width: 900px;
+    justify-content:center;
+    padding-left: 50px;
+  }
+  p.animeYear{
+    text-align: center;
+
+  }
+}
+
+
+.animeImageGlow {
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 0 50px rgba(255, 255, 255, 0.8);
+  animation: glow 3s infinite;
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    box-shadow: 0 0 50px rgba(255, 255, 255, 0.6);
+  }
+  50% {
+    box-shadow: 0 0 120px rgba(255, 255, 255, 1);
+  }
+}
+
+
+.charactersTitle {
+  font-size: 1.5rem;
+  font-weight: 300;
+  text-align: center;
+  margin-bottom: 1rem;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+  
+}
+
+.characterList {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+
+@media screen and (max-width: 992px) and (min-width: 769px) {
+  .row.align-items-center {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .imageWrapper,
+  .animeDescription {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  .animeDescription h1 {
+    font-size: 1.5rem; 
+  }
+
+  .animeDescription p {
+    font-size: 0.8rem;
+  }
+}
+
+
+@media screen and (max-width: 768px) {
+  .imageWrapper,
+  .animeDescription {
+    width: 100%;
+    text-align: center;
+  
+  }
+  .animeDescription h1 {
+    font-size: 1.2rem;
+  }
+
+  .animeDescription p {
+    font-size: 0.7rem;
+    padding-left: 0 !important; 
+  }
+}

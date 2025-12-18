@@ -1,0 +1,199 @@
+
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  font-family: "Playfair Display SC", serif;
+  background-color: #111;
+  scroll-behavior: smooth;
+
+
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+  }
+  &::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(255, 255, 255, 0.5);
+  }
+
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+
+.searchPage {
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 3rem 3rem 3rem;
+  min-height: 100vh;
+  overflow-y: auto;
+}
+
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: transparent;
+  padding-bottom: 1rem;
+  gap: 1rem;
+}
+
+.shiftFilter {
+  margin-left: auto; 
+  margin-right: 78px;
+}
+
+.animeListTitle {
+  font-size: 2.5rem;
+  color: #fff;
+  margin-bottom: 1rem;
+  padding-top: 1;
+  padding-bottom: 7rem;
+  text-align: center;
+}
+
+.loadingText {
+  color: #fff;
+  font-size: 1rem;
+  margin-top: 2rem;
+}
+
+
+.animeContainer {
+  width: 100%;
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.flipCard {
+  width: 100%;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  transition: transform 0.8s ease;
+  animation: sideIn 0.8s ease forwards;
+}
+
+.flipCard:hover {
+  transform: rotateY(180deg);
+}
+
+
+@keyframes sideIn {
+  0% { transform: rotateY(80deg) translateX(50px); opacity: 0; }
+  50% { transform: rotateY(20deg) translateX(10px); opacity: 0.6; }
+  100% { transform: rotateY(0deg) translateX(0); opacity: 1; }
+}
+
+.floatWrap {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+
+@keyframes float1 { 0%,100%{transform:translateY(0);}50%{transform:translateY(-30px);} }
+@keyframes float2 { 0%,100%{transform:translateY(0);}50%{transform:translateY(30px);} }
+@keyframes float3 { 0%,100%{transform:translateY(0);}50%{transform:translateY(-50px);} }
+@keyframes float4 { 0%,100%{transform:translateY(0);}50%{transform:translateY(50px);} }
+
+.animeContainer .flipCard:nth-child(4n+1) .floatWrap { animation: float1 8s ease-in-out infinite; }
+.animeContainer .flipCard:nth-child(4n+2) .floatWrap { animation: float2 6s ease-in-out infinite; }
+.animeContainer .flipCard:nth-child(4n+3) .floatWrap { animation: float3 4s ease-in-out infinite; }
+.animeContainer .flipCard:nth-child(4n+4) .floatWrap { animation: float4 5s ease-in-out infinite; }
+
+
+
+
+.filterWrapper {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  z-index: 1000;
+}
+
+.filterBtn {
+  padding: 0.4rem 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  background-color: transparent;
+  color: #fff;
+  transition: background 0.25s ease;
+
+  i {
+    font-size: 1rem;
+    color: #fff;
+  }
+
+  &:hover {
+    background-color: #fff;
+    color: #c2b19c;
+  }
+}
+
+.dropdown {
+  position: absolute;
+  top: 110%;
+  left: 0;
+  min-width: max-content;
+  display: flex;
+  flex-direction: column;
+  background: #222;
+  border-radius: 8px;
+  overflow: hidden;
+  z-index: 10;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+
+  button {
+    margin: 0;
+    padding: 0.4rem 1rem;
+    border: none;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    font-weight: 500;
+    text-transform: uppercase;
+    color: #fff;
+    transition: background 0.25s ease, color 0.25s ease;
+
+    &:hover {
+      background-color: #fff;
+      color: #c2b19c;
+    }
+  }
+
+  .active {
+    background-color: #fff;
+    color: #c2b19c;
+    font-weight: 600;
+  }
+}
+
+
+@media screen and (max-width: 768px) {
+  .header { flex-direction: column; align-items: flex-start; }
+  .animeListTitle { font-size: 1.8rem; padding-top: 2rem;}
+  .shiftFilter { margin-left: 0; align-self: flex-start; }
+  //.filterBtn { padding: 0.4rem 0.8rem; font-size: 0.85rem; }
+  //.dropdown { left: 0; }
+}

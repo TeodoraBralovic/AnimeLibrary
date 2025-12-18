@@ -1,0 +1,96 @@
+
+.filterWrapper {
+  position: relative;           
+  display: inline-flex;
+  flex-shrink: 0;
+  padding-top: 3rem;
+  
+}
+
+.filterBtn {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+
+  padding: 0.55rem 1rem;
+  background: transparent;
+  border: 1px solid #a2abde;
+  border-radius: 8px;
+
+  color: #fff;
+  font-size: 0.9rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.25s ease, transform 0.2s ease;
+
+  i {
+    font-size: 1rem;
+  }
+
+  &:hover {
+    
+    transform: translateY(-2px);
+  }
+}
+
+.dropdown {
+  position: absolute;          
+  top: calc(100% + 0.4rem);
+  right: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  background: transparent;
+  border: 1px solid #aea4e6;
+  border-radius: 8px;
+  padding: 0.5rem 0;
+  min-width: max-content;
+  z-index: 9999;
+  box-shadow: 0 5px 18px #fff;
+  button {
+    padding: 0.6rem 1rem;
+    background: transparent;
+    border: none;
+    color: #fff;
+    text-align: left;
+    font-size: 0.9rem;
+    cursor: pointer;
+    width: 100%;
+
+    transition: background 0.25s ease, color 0.2s ease;
+
+    &:hover {
+      background: #6ea3c4;
+      color: #fff;
+      //color:  #4c7fa3;
+      //#6ea3c4, #4c7fa3;
+      //#477ca2
+    }
+  }
+}
+
+.active {
+  //background: #d3ccef !important;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .filterBtn {
+    padding: 0.45rem 0.7rem;
+    font-size: 0.85rem;
+
+    i {
+      font-size: 0.85rem;
+    }
+  }
+
+  .dropdown {
+    right: auto;
+    left: 16px !important;
+    min-width: 140px;
+    }
+}
+
+
