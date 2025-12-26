@@ -1,110 +1,10 @@
-
-/* Wrapper Link koji obuhvata celu karticu */
-.cardLink {
-  text-decoration: none; 
-  display: block;
-  color: inherit; 
-
-  .card {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    padding: 16px;
-    background: transparent;
-    border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
-    min-height: 208px;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-    cursor: pointer;
-
-    &:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
-    }
-
-    img {
-      width: 140px;
-      height: 208px;
-      flex-shrink: 0;
-      object-fit: cover;
-      border-radius: 6px;
-      display: block;
-    }
-
-    .textWrapper {
-      flex: 1 1 auto;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 0.25rem;
-      padding: 0.5rem;
-
-      h3 {
-        margin: 0 0 0.5rem 0;
-        font-size: 1rem;
-        line-height: 1.2;
-        color: #fff;
-        text-decoration: none; 
-        white-space: normal;
-        word-break: break-word;
-        font-family: "Playfair Display SC", serif;
-        font-size: 1rem;
-      }
-
-      p {
-        margin: 0 0 0.75rem 0;
-        color: #fff;
-        font-size: 0.9rem;
-        font-family: "Playfair Display SC", serif;
-        font-size: 1rem;
-      }
-
-      .detailsBtn {
-        position: absolute;
-        bottom: 12px;
-        right: 12px;
-        padding: 0.4rem 0.6rem;
-        border-radius: 6px;
-        border: none;
-        background-color: transparent;
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-        font-family: "Playfair Display SC", serif;
-        font-size: 1rem;
-        font-weight: 600;
-        color: #fff;
-        cursor: pointer;
-
-        svg {
-          fill: #fff;
-        }
-
-        .tooltipText {
-          opacity: 0;
-          transition: opacity 0.2s ease;
-          color: #fff;
-          font-size: 0.9rem;
-          white-space: nowrap;
-        }
-
-        &:hover .tooltipText {
-          opacity: 1;
-        }
-      }
-    }
-  }
-}
-
-
 .cardLink {
   text-decoration: none;
   display: block;
   color: inherit;
 
   .card {
+    font-family: "Playfair Display SC", serif;
     position: relative;
     display: flex;
     align-items: center;
@@ -116,14 +16,12 @@
     min-height: 208px;
     cursor: pointer;
     overflow: hidden;
-
-    /* Brzi i nezavisni hover efekat */
     transition: transform 0.15s linear, box-shadow 0.15s linear;
 
     &:hover {
       transform: translateY(-4px);
-      box-shadow:  0px 10px 10px #fff, 0px -5px 10px #fff, -5px 0px 10px #fff,  /* leva senka */
-    5px 0px 10px #fff;   /* desna senka */;
+      box-shadow:  0px 10px 10px #fff, 0px -5px 10px #fff, -5px 0px 10px #fff,  
+    5px 0px 10px #fff;  
     }
 
     img {
@@ -149,14 +47,15 @@
         font-size: 1rem;
         line-height: 1.2;
         color: #fff;
-        font-family: "Playfair Display SC", serif;
+        
       }
 
       p {
         margin: 0 0 0.75rem 0;
         color: #fff;
         font-size: 1rem;
-        font-family: "Playfair Display SC", serif;
+        text-align: start;
+        
       }
 
       .detailsBtn {
@@ -170,7 +69,7 @@
         display: flex;
         align-items: center;
         gap: 0.5rem;
-        font-family: "Playfair Display SC", serif;
+        
         font-size: 1rem;
         font-weight: 600;
         color: #fff;
@@ -191,9 +90,8 @@
         &:hover .tooltipText {
           opacity: 1;
         }
+
       }
     }
   }
 }
-
-

@@ -1,11 +1,11 @@
 .input {
   display: flex;
   flex-direction: column;
-  position: relative; /* potrebno za apsolutno pozicioniranje ikone */
+  position: relative; 
   .inputField {
     width: 100%;
-    max-width: 500px; /* opciono */
-    padding: 10px 40px 10px 10px; /* ostavi mesta za ikonu sa desne strane */
+    max-width: 500px; 
+    padding: 10px 40px 10px 10px; 
     border: none;
     border-bottom: 1px solid #fff;
     font-size: 16px;
@@ -18,7 +18,7 @@
     &::placeholder {
       color: #fff;
       text-transform: uppercase;
-      text-align: center; /* Centriraj placeholder */
+      text-align: center; 
     }
   }
 
@@ -26,14 +26,14 @@
     margin-bottom: 8px;
   }
 
-  /* Ikona u input-u (desno) */
+  
   .searchIcon {
     position: absolute;
     right: 10px;
     top: 50%;
     transform: translateY(-50%);
     color: #fff;
-    pointer-events: none; /* klik na ikonu prolazi do input-a */
+    pointer-events: none; 
   }
 }
 

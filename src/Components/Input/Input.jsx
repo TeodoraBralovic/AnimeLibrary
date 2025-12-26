@@ -3,7 +3,7 @@ import styles from "./Input.module.scss";
 
 class Input extends Component {
   state = {
-    value: "", // mora imati početnu vrednost
+    value: "",
   };
 
   onInputChange = (e) => {

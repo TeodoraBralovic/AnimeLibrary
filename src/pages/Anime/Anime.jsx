@@ -3,7 +3,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { getData } from "../../services";
 import styles from "./Anime.module.scss";
 
-import { Header } from "../../Components"; // ⚡ Header import
+import { Header } from "../../Components";
 import CharacterCard from "../../Components/CharacterCard/CharacterCard";
 
 const Anime = () => {

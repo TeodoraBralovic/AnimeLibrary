@@ -16,21 +16,30 @@ const Character = () => {
 
   const actorsPerPage = 5;
 
-  // 🔹 FETCH CHARACTER
+  // FETCH CHARACTER
   useEffect(() => {
     if (!characterId) return;
 
     const fetchCharacter = async () => {
       try {
         setLoading(true);
-        const data = await getData(
-          `https://api.jikan.moe/v4/characters/${characterId}/full`
+
+        // Fetch osnovnih podataka o karakteru
+        const charData = await getData(
+          `https://api.jikan.moe/v4/characters/${characterId}`
         );
 
-        console.log("Fetched character:", data?.data);
-        setCharacter(data?.data || null);
+        // Fetch glasovnih glumaca
+        const voiceData = await getData(
+          `https://api.jikan.moe/v4/characters/${characterId}/voices`
+        );
+
+        setCharacter({
+          ...charData?.data,
+          voice_actors: voiceData?.data || [],
+        });
       } catch (err) {
-        console.error("Failed to fetch character:", err);
+        console.error("Failed to fetch character or voices:", err);
         setCharacter(null);
       } finally {
         setLoading(false);
@@ -40,7 +49,7 @@ const Character = () => {
     fetchCharacter();
   }, [characterId]);
 
-  // 🔹 OVO JE KLJUČNO — RESET PAGINACIJE KAD STIGNE CHARACTER
+  // RESET PAGINACIJE KAD STIGNE CHARACTER
   useEffect(() => {
     if (
       Array.isArray(character?.voice_actors) &&
@@ -106,24 +115,25 @@ const Character = () => {
             >
               <ActorList actors={pageActors} />
             </div>
+            {voiceActors.length > 0 && ( //paginacija
+              <div className="d-flex justify-content-center mt-4">
+                <button
+                  className="btn paginationBtn mx-2"
+                  disabled={page === 1}
+                  onClick={() => setPage(page - 1)}
+                >
+                  ← Prev 5
+                </button>
 
-            <div className="d-flex justify-content-center mt-4">
-              <button
-                className="btn paginationBtn mx-2"
-                disabled={page === 1}
-                onClick={() => setPage(page - 1)}
-              >
-                ← Prev 5
-              </button>
-
-              <button
-                className="btn paginationBtn mx-2"
-                disabled={page * actorsPerPage >= voiceActors.length}
-                onClick={() => setPage(page + 1)}
-              >
-                Next 5 →
-              </button>
-            </div>
+                <button
+                  className="btn paginationBtn mx-2"
+                  disabled={page * actorsPerPage >= voiceActors.length}
+                  onClick={() => setPage(page + 1)}
+                >
+                  Next 5 →
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </div>

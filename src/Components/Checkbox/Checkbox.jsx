@@ -8,7 +8,6 @@ class Checkbox extends Component {
 
   onCheckboxChange = () => {
     this.setState({ checked: !this.state.checked }, () => {
-      // Kada se state ažurira, obaveštavamo parent komponentu
       this.props.onChange(this.state.checked);
     });
   };
